@@ -1,5 +1,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
+import { siCisco } from 'simple-icons';
+import 'devicon/devicon.min.css';
 import {
   motion,
   useMotionValue,
@@ -89,6 +91,14 @@ const translations = {
       degree: ['Últimos semestres', 'Universidad del Valle'],
       credential: 'Tecnólogo en Sistemas de Información',
       scroll: 'Desliza para conocerme',
+      typewriterRoles: [
+        'Lidero proyectos',
+        'Me apasiona la ciencia de datos',
+        'Trabajo con redes',
+        'Programo soluciones',
+        'Desarrollo software',
+        'Diseño sistemas útiles',
+      ],
     },
     about: {
       rail: 'Perfil',
@@ -117,7 +127,7 @@ const translations = {
       description:
         'Mi formación conecta desarrollo de software, interacción humano-computador, análisis de datos e infraestructura de TIC. Busco aplicar esa base atendiendo a la calidad y la experiencia de las personas.',
       signature: ['Calidad', 'usabilidad', 'contexto'],
-      areasLabel: 'Áreas técnicas y tecnologías',
+      technologiesLabel: 'Tecnologías',
     },
     projects: {
       eyebrow: ['Selección de trabajos'],
@@ -133,7 +143,6 @@ const translations = {
       titleHighlight: 'sugerencia?',
       description:
         'Cuéntame qué tienes en mente. También puedes conocer más de mi trabajo en mis perfiles profesionales.',
-      cvButton: 'Descargar mi CV',
       nameLabel: 'Tu nombre',
       namePlaceholder: '¿Cómo te llamas?',
       emailLabel: 'Tu correo electrónico',
@@ -186,6 +195,14 @@ const translations = {
       degree: ['Final semesters', 'Universidad del Valle'],
       credential: 'Information Systems Technologist',
       scroll: 'Scroll to learn more',
+      typewriterRoles: [
+        'I lead projects',
+        'I enjoy data science',
+        'I work with networks',
+        'I build software',
+        'I develop useful solutions',
+        'I design useful systems',
+      ],
     },
     about: {
       rail: 'Profile',
@@ -214,7 +231,7 @@ const translations = {
       description:
         'My education connects software development, human-computer interaction, data analysis, and ICT infrastructure. I aim to apply this foundation with a focus on quality and people’s experience.',
       signature: ['Quality', 'usability', 'context'],
-      areasLabel: 'Technical areas and technologies',
+      technologiesLabel: 'Technologies',
     },
     projects: {
       eyebrow: ['Selected work'],
@@ -230,7 +247,6 @@ const translations = {
       titleHighlight: 'suggestion?',
       description:
         "Tell me what you have in mind. You can also learn more about my work through my professional profiles.",
-      cvButton: 'Download my résumé',
       nameLabel: 'Your name',
       namePlaceholder: 'What should I call you?',
       emailLabel: 'Your email address',
@@ -317,23 +333,30 @@ const professionalAreas = [
   },
 ];
 
-const skillGroups = [
-  {
-    name: { es: 'Desarrollo de software', en: 'Software development' },
-    technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'Angular', 'Java', 'Python'],
-  },
-  {
-    name: { es: 'Bases de datos', en: 'Databases' },
-    technologies: ['SQL', 'MySQL', { es: 'Modelado relacional', en: 'Relational modeling' }],
-  },
-  {
-    name: { es: 'Control de versiones', en: 'Version control' },
-    technologies: ['Git', 'GitHub'],
-  },
-  {
-    name: { es: 'Infraestructura y redes', en: 'Infrastructure and networking' },
-    technologies: ['LAN', 'WLAN', 'WAN'],
-  },
+const technologyRows = [
+  [
+    { name: 'Java', icon: 'devicon-java-plain colored' },
+    { name: 'Python', icon: 'devicon-python-plain colored' },
+    { name: 'PHP', icon: 'devicon-php-plain colored' },
+    { name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
+    { name: 'SQL', icon: 'devicon-microsoftsqlserver-plain colored' },
+    { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
+    { name: 'React', icon: 'devicon-react-original colored' },
+    { name: 'Blender', icon: 'devicon-blender-original colored' },
+    { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-original colored' },
+    { name: 'Three.js', icon: 'devicon-threejs-original colored', monochrome: true },
+  ],
+  [
+    { name: 'Next.js', icon: 'devicon-nextjs-plain colored', monochrome: true },
+    { name: 'FastAPI', icon: 'devicon-fastapi-plain colored' },
+    { name: 'Linux', icon: 'devicon-linux-plain colored', monochrome: true },
+    { name: 'Git', icon: 'devicon-git-plain colored' },
+    { name: 'Docker', icon: 'devicon-docker-plain colored' },
+    { name: 'Postman', icon: 'devicon-postman-plain colored' },
+    { name: 'MySQL', icon: 'devicon-mysql-original colored' },
+    { name: 'AWS', icon: 'devicon-amazonwebservices-plain colored' },
+    { name: 'Cisco', icon: 'cisco' },
+  ],
 ];
 
 const projects = [
@@ -548,6 +571,26 @@ function SocialLink({ href, label, icon: Icon }) {
   );
 }
 
+function TechnologyCard({ technology }) {
+  const isCiscoIcon = technology.icon === 'cisco';
+
+  return (
+    <div className="technology-card" role="listitem">
+      {isCiscoIcon ? (
+        <svg className="technology-card__icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path fill={`#${siCisco.hex}`} d={siCisco.path} />
+        </svg>
+      ) : (
+        <i
+          className={`technology-card__icon ${technology.icon}${technology.monochrome ? ' technology-card__icon--monochrome' : ''}`}
+          aria-hidden="true"
+        />
+      )}
+      <span>{technology.name}</span>
+    </div>
+  );
+}
+
 function withBrandAudioContext(scheduleSound, soundDescription) {
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) return;
@@ -627,7 +670,7 @@ function Brand({ label, onClick, shouldReduceMotion }) {
       x: (bounds.left + bounds.width / 2) / window.innerWidth,
       y: (bounds.top + bounds.height / 2) / window.innerHeight,
     };
-    const colors = ['#ffffff', '#ed9699', '#8ed8cc', '#172033'];
+    const colors = ['#ffffff', '#d8b4fe', '#93c5fd', '#7c3aed'];
 
     if (!shouldReduceMotion) {
       confetti({
@@ -681,36 +724,17 @@ function TypewriterName({ shouldReduceMotion }) {
     }
 
     let currentCharacterCount = 0;
-    let isDeleting = false;
     let timeoutId;
     setVisibleCharacterCount(0);
 
-    function advance() {
-      if (!isDeleting && currentCharacterCount < nameCharacterCount) {
-        currentCharacterCount += 1;
-        setVisibleCharacterCount(currentCharacterCount);
-        timeoutId = window.setTimeout(advance, 105);
-        return;
-      }
-
-      if (!isDeleting) {
-        isDeleting = true;
-        timeoutId = window.setTimeout(advance, 1600);
-        return;
-      }
-
-      if (currentCharacterCount > 0) {
-        currentCharacterCount -= 1;
-        setVisibleCharacterCount(currentCharacterCount);
-        timeoutId = window.setTimeout(advance, 85);
-        return;
-      }
-
-      isDeleting = false;
-      timeoutId = window.setTimeout(advance, 520);
+    function typeNextCharacter() {
+      if (currentCharacterCount >= nameCharacterCount) return;
+      currentCharacterCount += 1;
+      setVisibleCharacterCount(currentCharacterCount);
+      timeoutId = window.setTimeout(typeNextCharacter, 85);
     }
 
-    timeoutId = window.setTimeout(advance, 450);
+    timeoutId = window.setTimeout(typeNextCharacter, 450);
     return () => window.clearTimeout(timeoutId);
   }, [shouldReduceMotion]);
 
@@ -740,7 +764,8 @@ function TypewriterName({ shouldReduceMotion }) {
                 >
                   {character}
                 </motion.span>
-                {position + 1 === visibleCharacterCount && (
+                {visibleCharacterCount < nameCharacterCount
+                  && position + 1 === visibleCharacterCount && (
                   <span className="hero__name-caret" />
                 )}
               </React.Fragment>
@@ -752,14 +777,158 @@ function TypewriterName({ shouldReduceMotion }) {
   );
 }
 
+function TypewriterRole({ language, shouldReduceMotion }) {
+  const roles = translations[language].hero.typewriterRoles;
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [visibleCharacterCount, setVisibleCharacterCount] = useState(
+    shouldReduceMotion ? Array.from(roles[0]).length : 0,
+  );
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setPhraseIndex(0);
+      setVisibleCharacterCount(Array.from(roles[0]).length);
+      return undefined;
+    }
+
+    let currentPhraseIndex = 0;
+    let currentCharacterCount = 0;
+    let isDeleting = false;
+    let timeoutId;
+    setPhraseIndex(0);
+    setVisibleCharacterCount(0);
+
+    function advance() {
+      const currentPhraseLength = Array.from(roles[currentPhraseIndex]).length;
+
+      if (!isDeleting && currentCharacterCount < currentPhraseLength) {
+        currentCharacterCount += 1;
+        setVisibleCharacterCount(currentCharacterCount);
+        timeoutId = window.setTimeout(advance, 90);
+        return;
+      }
+
+      if (!isDeleting) {
+        isDeleting = true;
+        timeoutId = window.setTimeout(advance, 1200);
+        return;
+      }
+
+      if (currentCharacterCount > 0) {
+        currentCharacterCount -= 1;
+        setVisibleCharacterCount(currentCharacterCount);
+        timeoutId = window.setTimeout(advance, 65);
+        return;
+      }
+
+      isDeleting = false;
+      currentPhraseIndex = (currentPhraseIndex + 1) % roles.length;
+      setPhraseIndex(currentPhraseIndex);
+      timeoutId = window.setTimeout(advance, 380);
+    }
+
+    timeoutId = window.setTimeout(advance, 500);
+    return () => window.clearTimeout(timeoutId);
+  }, [language, roles, shouldReduceMotion]);
+
+  const characters = Array.from(roles[phraseIndex]);
+
+  return (
+    <span className="hero__tagline-text" aria-hidden="true">
+      {characters.map((character, index) => {
+        const isVisible = index < visibleCharacterCount;
+
+        return (
+          <React.Fragment key={index}>
+            <motion.span
+              className={character === ' ' ? 'hero__tagline-space' : 'hero__tagline-character'}
+              animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 4 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {character}
+            </motion.span>
+            {visibleCharacterCount < characters.length
+              && index + 1 === visibleCharacterCount && (
+              <span className="hero__tagline-caret" />
+            )}
+          </React.Fragment>
+        );
+      })}
+      {visibleCharacterCount === 0 && <span className="hero__tagline-caret" />}
+    </span>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
   const [language, setLanguage] = useState('es');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isSubmittingRef = useRef(false);
+  const cursorGlowRef = useRef(null);
+  const cursorDesignRef = useRef(null);
   const t = translations[language];
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const cursorGlow = cursorGlowRef.current;
+    const cursorDesign = cursorDesignRef.current;
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!cursorGlow || !cursorDesign || !supportsHover || prefersReducedMotion) return undefined;
+
+    let frameId = 0;
+    let latestPointer = null;
+
+    function handlePointerMove(event) {
+      if (event.pointerType === 'touch') return;
+      latestPointer = event;
+      const target = event.target instanceof Element ? event.target : null;
+      const isInteractive = Boolean(
+        target?.closest('a, button, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])'),
+      );
+      const isTextEntry = Boolean(
+        target?.closest('input[type="text"], input[type="email"], input[type="search"], input[type="tel"], input[type="url"], input[type="password"], textarea, [contenteditable="true"], [contenteditable=""]'),
+      );
+      cursorDesign.classList.toggle('cursor-design--interactive', isInteractive && !isTextEntry);
+      cursorDesign.classList.toggle('cursor-design--text', isTextEntry);
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        if (!latestPointer) return;
+        cursorGlow.style.setProperty('--pointer-x', `${latestPointer.clientX}px`);
+        cursorGlow.style.setProperty('--pointer-y', `${latestPointer.clientY}px`);
+        cursorDesign.style.setProperty('--pointer-x', `${latestPointer.clientX}px`);
+        cursorDesign.style.setProperty('--pointer-y', `${latestPointer.clientY}px`);
+        cursorGlow.classList.add('cursor-glow--visible');
+        cursorDesign.classList.add('cursor-design--visible');
+      });
+    }
+
+    function handlePointerLeave(event) {
+      if (event.relatedTarget) return;
+      latestPointer = null;
+      cursorGlow.classList.remove('cursor-glow--visible');
+      cursorDesign.classList.remove(
+        'cursor-design--visible',
+        'cursor-design--interactive',
+        'cursor-design--text',
+      );
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('pointerout', handlePointerLeave);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('pointerout', handlePointerLeave);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   useEffect(() => {
     function handleControlClick(event) {
@@ -841,7 +1010,7 @@ function App() {
           title: sent ? t.contact.successTitle : t.contact.errorTitle,
           text: sent ? t.contact.successMessage : t.contact.errorMessage,
           confirmButtonText: t.contact.alertConfirm,
-          confirmButtonColor: '#ed9699',
+          confirmButtonColor: '#8b5cf6',
         });
       } catch (error) {
         console.error('Unable to display the contact form result.', error);
@@ -855,6 +1024,25 @@ function App() {
 
   return (
     <>
+      <div className="cursor-glow" ref={cursorGlowRef} aria-hidden="true" />
+      <div className="cursor-design" ref={cursorDesignRef} aria-hidden="true">
+        <svg className="cursor-design__icon" viewBox="0 0 24 32" focusable="false">
+          <defs>
+            <linearGradient id="cursor-design-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="var(--accent)" />
+              <stop offset="100%" stopColor="var(--mint)" />
+            </linearGradient>
+          </defs>
+          <path
+            className="cursor-design__outline"
+            d="M2 1.5v28l7.1-6.5 4.6 8.5 3.7-2-4.5-8.4h8.7z"
+          />
+          <path
+            className="cursor-design__shape"
+            d="M2 1.5v28l7.1-6.5 4.6 8.5 3.7-2-4.5-8.4h8.7z"
+          />
+        </svg>
+      </div>
       <a className="skip-link" href="#contenido">{t.skipLink}</a>
       <header className="site-header">
         <div className="site-header__inner">
@@ -931,6 +1119,10 @@ function App() {
                 <TypewriterName shouldReduceMotion={shouldReduceMotion} />
               </h1>
               <p className="hero__role">{t.hero.role}</p>
+              <p className="hero__tagline">
+                <TypewriterRole language={language} shouldReduceMotion={shouldReduceMotion} />
+                <span className="sr-only">{t.hero.typewriterRoles.join('. ')}</span>
+              </p>
               <p className="hero__description">{t.hero.description}</p>
               <div className="hero__actions">
                 <a className="button button--accent" href="#proyectos">
@@ -1068,23 +1260,36 @@ function App() {
                   <IconSeparatedText items={t.skills.signature} />
                 </p>
             </ScrollReveal>
-              <ScrollReveal className="skills__list" delay={0.12} aria-label={t.skills.areasLabel}>
-                {skillGroups.map((group, index) => (
-                  <div className="skill-group" key={group.name.es}>
-                    <p className="skill-group__title">
-                      <span>{String(index + 1).padStart(2, '0')}</span>
-                      {group.name[language]}
-                    </p>
-                    <div className="skill-group__technologies">
-                      {group.technologies.map((technology) => {
-                        const label = typeof technology === 'string' ? technology : technology[language];
-                        return <span key={label}>{label}</span>;
-                      })}
-                    </div>
-                  </div>
-              ))}
-            </ScrollReveal>
           </div>
+          <ScrollReveal className="skills__technologies" delay={0.12}>
+            <div className="section-wrap">
+              <h3 className="skills__technologies-title">{t.skills.technologiesLabel}</h3>
+            </div>
+            <div className="skills__marquees" role="region" aria-label={t.skills.technologiesLabel}>
+              {technologyRows.map((row, index) => (
+                <div
+                  className={`skills__marquee-row${index === 1 ? ' skills__marquee-row--reverse' : ''}`}
+                  key={index}
+                  tabIndex={0}
+                >
+                  <div className="skills__marquee-track">
+                    {[0, 1].map((copy) => (
+                      <div
+                        className={`skills__marquee-sequence${copy === 1 ? ' skills__marquee-sequence--clone' : ''}`}
+                        key={copy}
+                        role={copy === 0 ? 'list' : undefined}
+                        aria-hidden={copy === 1 || undefined}
+                      >
+                        {row.map((technology) => (
+                          <TechnologyCard key={technology.name} technology={technology} />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </ParallaxSection>
 
         <ParallaxSection className="projects" id="proyectos" data-parallax aria-labelledby="projects-title">
@@ -1160,9 +1365,6 @@ function App() {
                     label="GitHub"
                     icon={GitBranch}
                   />
-                  <a className="button button--outline" href={cvFile} download="Hoja-de-vida-Jheison-Gomez.pdf">
-                    {t.contact.cvButton} <Download aria-hidden="true" size={16} />
-                  </a>
                 </div>
               </div>
               <form
@@ -1220,9 +1422,19 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <Brand label={t.brandLabel} shouldReduceMotion={shouldReduceMotion} />
-        <p>{t.footer}</p>
-        <span>© {new Date().getFullYear()} Jheison Gómez</span>
+        <div className="site-footer__inner">
+          <p className="site-footer__tagline">{t.footer}</p>
+          <nav
+            className="site-footer__navigation"
+            aria-label={language === 'es' ? 'Navegación del pie de página' : 'Footer navigation'}
+          >
+            {t.navigation.map(([label, href]) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+            <a href="#contacto">{t.contactNav}</a>
+          </nav>
+          <p className="site-footer__copyright">© {new Date().getFullYear()} Jheison Gómez</p>
+        </div>
       </footer>
       <ChatbotWidget language={language} />
     </>
