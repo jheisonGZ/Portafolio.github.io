@@ -1,7 +1,8 @@
 <div align="center">
 
 <!-- Reemplaza TU_URL_DE_FOTO por el enlace directo o ruta relativa de tu fotografía -->
-<img src="TU_URL_DE_FOTO" alt="Jheison Estiben" width="150" style="border-radius: 50%;" />
+<img width="1900" height="931" alt="image" src="https://github.com/user-attachments/assets/71af82bb-a8a2-4784-967e-03e3906ff24d" />
+
 
 # Jheison Estiben
 
