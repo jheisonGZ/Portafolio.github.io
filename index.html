@@ -1,310 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0 , user-scalable=no">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de Jheison Estiben Gómez Muñoz, Tecnólogo en Sistemas de Información y estudiante de últimos semestres de Ingeniería de Sistemas en la Universidad del Valle."
     />
-    <link rel="stylesheet" href="estilo.css">
-    <title>JG Desarrollador De software</title>
-    <link rel="icon" type="image/x-icon" href="img/fondos/favicon.ico">
-</head>
+    <meta name="theme-color" content="#101725" />
+    <link id="favicon" rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>Jheison Gómez | Ingeniería de Sistemas</title>
+    <style>
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        margin: 0;
+      }
 
-<body>
-    <!--SECCION INICIO -->
-    <section id="inicio">
-        <div class="contenido">
-          <header>
-            <div class="contenido-header">
-                <h1>JG</h1>
-                <nav id="nav" class="">
-                    <ul id="links">
-                       <li><a href="#inicio" class="seleccionado" onclick="seleccionar(this)">INICIO</a><li>
-                        <li><a href="#sobremi" onnclik="seleccionar(this)">SOBRE MI</a><li>
-                            <li><a href="#servicios"onnclik="seleccionar(this)">SERVICIOS</a><li>
-                                <li><a href="#portafolio"onnclik="seleccionar(this)">PORTAFOLIO</a><li>
-                                    <li><a href="#contacto"onnclik="seleccionar(this)">CONTACTO</a><li></li>
-                     </ul>
-                 </nav>
+      .initial-loader {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 18px;
+        color: #f3f5f7;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgb(42 105 145 / 16%), transparent 42%),
+          #101725;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
 
-                 <!-- Iconos del menu responsivo-->
-                 <div id="icono-nav" onclick="responsiveMenu()">
-                    <i class="fa-solid fa-bars"></i>
-                  </div>
+      .initial-loader__brand {
+        color: #f3f5f7;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -.08em;
+      }
 
-            <!-- Iconos de las redes sociales-->
-            <div class="redes">
-                <a href="https://www.linkedin.com/in/jheison-estiben-gomez-mu%C3%B1oz-861876226/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://github.com/jheisonGZ"><i class="fa-brands fa-github"></i></a>
-            </div>
-        </div>
-    </header>
-    <div class="presentacion">
-        <p class="bienvenida">Bienvenidos</p>
-        <h2>Soy <span>Jheison Estiben Gomez Muñoz</span> , Desarrollador De Software</h2>
-        <p class="descripcion">Desarrrollador de software jun.</p>
-        <a href="#portafolio">Ir a portafolio</a>
+      .initial-loader__brand span {
+        color: #ed9699;
+      }
+
+      .initial-loader__spinner {
+        width: 42px;
+        height: 42px;
+        border: 2px solid rgb(255 255 255 / 14%);
+        border-top-color: #ed9699;
+        border-right-color: #8ed8cc;
+        border-radius: 50%;
+        animation: initial-loader-spin 800ms linear infinite;
+      }
+
+      .initial-loader__label {
+        color: #aeb8c4;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      @keyframes initial-loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .initial-loader__spinner {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="initial-loader" role="status" aria-live="polite">
+        <span class="initial-loader__brand" aria-hidden="true">JG<span>.</span></span>
+        <span class="initial-loader__spinner" aria-hidden="true"></span>
+        <span class="initial-loader__label">Cargando portafolio</span>
+      </div>
     </div>
-        </div>
-    </section>
-
-<!--SECCION SOBRE MI-->
-<section id="sobremi">
-    <div class="contenedor-foto">
-        <img src="img/foto de perfil/foto.jpg" alt="">
-    </div>
-    <div class="sobremi">
-        <p class="titulo-seccion">Sobre Mi</p>
-        <h2>Hola, Soy <span>Jheison Estiben Gomez</span> </h2>
-        <br> 
-        <h3>Desarrollador de software</h3>
-
-        <p>Un profesional en el desarrollo de software con conocimientos en software y hardware; diseño de software , configuración de redes y elaboración e implementación de modelos de bases de datos, con habilidades para la programación orientada a objetos, servicios, buenas prácticas de programación, diseñar diagramas relacionales, consultas a la BD, UML (diagramas de clase, flujo, interacción y secuencia), requerimientos del sistema, casos de uso extendidos, historias de usuario y prototipos de IU con capacidades y/o competencias intermedias  en IDE como Netbeans, Eclipse , STS4 y Visual Studio Code. Lenguajes de programación como JAVASCRIPT, HTML, CSS, JAVA , PYTHON , ANGULAR. Bibliotecas como BOOTSTRAP. Software control de versiones como GIT y GITHUB. Software modelador como diagrams ,  StarUML, Bases de datos como MySQL. Con dominio en configuración de redes, nivel de inglés A2. </p>
-
-      
-        <!--<a  href="img/cv.pdf" download="hojaVida.pdf" >Descargar CV</a>--> 
-         <a onclick="descargar()">Descargar CV</a>
-    
-    </div>
-</section>
-
-<!--SECCION DE SERVICIOS-->
-<section id="servicios">
-    <h3 class="titulo-seccion">MIS SERVICIOS</h3>
-    <div class="fila">
-        <div class="servicio">
-            <span class="icono"> <i class="fa-solid fa-code"></i></span>
-            <h4>Diseño de Sitios Web</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JAVASCRIPT</li>
-            </ul>
-            <p>Implementar herramientas de alto impacto para llevar tus ideas a la realidad , generando una moderna página con todos los beneficios que esta conlleva.</p>
-        </div>
-        <div class="servicio">
-            <span class="icono"><i class="fa-solid fa-computer"></i></span>
-            <h4>Porgramación Desktop</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>JAVA</li>
-                <li>XAMPP</li>
-                <li>JAVA SWING</li>
-            </ul>
-            <p>Usar el lenguaje java como principal modelado de aplicaciones de escritorio , para tener una mayor robustes del mismo , integrando una base de datos donde se almacenara de forma precisa la informacion.</p>
-        </div>
-        <div class="servicio">
-            <span class="icono"><i class="fa-solid fa-network-wired"></i></span>
-            <h4>Redes</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>LAN</li>
-                <li>WLAN</li>
-                <li>WAN</li>
-            </ul>
-            <p>Configurar las VLAN y el enrutamiento entre VLAN aplicando las mejores prácticas de seguridad , Solucionar problemas de routing entre redes VLAN en dispositivos de capa 3 , Configurar la redundancia en una red conmutada utilizando STP y EtherChannel.</p>
-        </div>
-    </div>
-    <div class="fila">
-        <div class="servicio">
-            <span class="icono"><i class="fa-solid fa-database"></i></span>
-            <h4>Bases de Datos</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>RESPALDO</li>
-                <li>DISEÑO</li>
-                <li>CONSULTAS</li>
-            </ul>
-            <p>Almacenar gran número de información de una forma organizada para su futura consulta, realización de busquedas, nuevo ingreso de datos , diseñar , implementar y automatizar el ordenamiento de los mismos en un sistema confiable y seguro.</p>
-        </div>
-        <div class="servicio">
-            <span class="icono"><i class="fa-solid fa-person-circle-question"></i></span>
-            <h4>Metodologias agiles</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>SCRUM</li>
-                <li>KANBAN</li>
-                
-            </ul>
-            <p>lograr grandaces avances en proyectos , consiguiendo la flexibilidad e inmediatez en la respuesta para amoldar el proyecto y su desarrollo a las circustancias especificas del entorno cumpliendo cada sprint con satisfacción.</p>
-        </div>
-        <div class="servicio">
-            <span class="icono"><i class="fa-solid fa-person-circle-question"></i></span>
-            <h4>Consultor Externo</h4>
-            <hr>
-            <ul class="servicios-tag">
-                <li>Web</li>
-                <li>Graphic</li>
-                <li>SEO</li>
-            </ul>
-            <p>I have been providing web design services with great success for 9 years. The client is very happy</p>
-        </div>
-    </div>
-</section>
-
-<!--SECCION DE HABILIDADES -->
-<div class="contenedor-skills" id="skills">
-    <h3>HABILIDADES </h3>
-        <div class="skill">
-            <div class="info">
-                <p> <span class="lista"> </span>Html & Css</p>
-                <span class="porcentaje">70%</span>
-            </div>
-
-            <div class="barra">
-                <div class="barra-progreso1" id="html"></div>
-            </div>
-        </div>
-        <div class="skill">
-            <div class="info">
-                <p> <span class="lista"> </span>Javascript</p>
-                <span class="porcentaje">60%</span>
-            </div>
-
-            <div class="barra">
-                <div class="barra-progreso2 id="js"></div>
-            </div>
-        </div>
-        <div class="skill">
-            <div class="info">
-                <p> <span class="lista"> </span>Bases de Datos</p>
-                <span class="porcentaje">40%</span>
-            </div>
-
-            <div class="barra">
-                <div class="barra-progreso3" id="bd"></div>
-            </div>
-        </div>
-        <div class="skill">
-            <div class="info">
-                <p> <span class="lista"> </span>Phyton</p>
-                <span class="porcentaje">60%</span>
-            </div>
-                   <div class="barra">
-                <div class="barra-progreso4" id="ps"></div>
-            </div>
-        </div>
-    </div>
-<!--SECCION DE PORTAFOLIO-->
-<section id="portafolio">
-    <h3 class="titulo-seccion">Mis Proyectos</h3>
-    <div class="fila">
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto1.jpg" alt="">
-            <div class="info">
-                <h4>Admin Parquinkg</h4>
-                <p>Diseño desktop en Java</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto2.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto3.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-    </div>
-    <div class="fila">
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto4.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto5.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto6.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-    </div>
-    <div class="fila">
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto7.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto8.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-        <div class="proyecto">
-            <div class="overlay"></div>
-            <img src="img/proyectos/proyecto9.jpg" alt="">
-            <div class="info">
-                <h4>Descripcion Proyecto</h4>
-                <p>Diseño Web</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!--SECCION DE CONTACTO-->
-<section id="contacto">
-    <h3 class="titulo-seccion">Sugerencias</h3>
-    <div class="contenedor-form">
-        <form action="">
-            <div class="fila mitad">
-                <input type="text" placeholder="Nombre Completo.." class="input-mitad">
-                <input type="email" placeholder="Dirección de Email.." class="input-mitad">
-            </div>
-            <div class="fila">
-                <input type="text" placeholder="Tema..." class="input-full">
-            </div>
-            <div class="fila">
-                <textarea name="" id="" cols="30" rows="10" placeholder="Tu Mensaje..." class="input-full"></textarea>
-            </div>
-
-            <input type="submit" value="Enviar Mensaje" class="btn-enviar">
-        </form>
-    </div>
-</section>
-<!--SECCION DE FOOTER-->
-<footer>
-    <p>Todos los derechos reservados 2022</p>
-    <div class="redes">
-        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="#"><i class="fa-brands fa-github"></i></a>
-    </div>
-
-</footer>
-<script src="script.js"></script>
- </body>
- 
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
