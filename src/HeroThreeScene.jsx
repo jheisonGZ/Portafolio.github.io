@@ -16,7 +16,7 @@ function HeroGeometry({ shouldReduceMotion }) {
     <group ref={groupRef} rotation={[0.18, 0.2, -0.12]}>
       <mesh>
         <icosahedronGeometry args={[0.78, 1]} />
-        <meshBasicMaterial color="#ed9699" wireframe transparent opacity={0.34} />
+        <meshBasicMaterial color="#ed9699" wireframe transparent opacity={0.52} />
       </mesh>
       <mesh rotation={[0.9, 0.3, 0.2]}>
         <torusGeometry args={[1.02, 0.008, 8, 96]} />
