@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
+    "canvas-confetti": "^1.9.4",
     "lucide-react": "^1.84.0",
     "motion": "^14.14.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "sweetalert2": "^11.26.26",
     "three": "^0.187.0"
   },
   "devDependencies": {

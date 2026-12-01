@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import confetti from 'canvas-confetti';
 import {
   motion,
   useMotionValue,
@@ -45,7 +46,13 @@ import project9 from '../img/proyectos/proyecto9.jpg';
 const HeroThreeScene = lazy(() => import('./HeroThreeScene.jsx'));
 const SectionThreeScene = lazy(() => import('./SectionThreeScene.jsx'));
 
-const fullName = 'Jheison Estiben Gómez Muñoz.';
+const nameLines = ['Jheison Estiben', 'Gómez Muñoz'];
+const fullName = nameLines.join(' ');
+const nameCharacterCount = nameLines.reduce(
+  (count, line) => count + Array.from(line).length,
+  0,
+);
+let brandAudioContext;
 
 const translations = {
   es: {
@@ -135,6 +142,12 @@ const translations = {
       messagePlaceholder: 'Escribe aquí tu comentario o sugerencia...',
       subject: 'Nuevo comentario desde la web',
       submit: 'Enviar mensaje',
+      sending: 'Enviando...',
+      successTitle: '¡Mensaje enviado!',
+      successMessage: 'Gracias por escribirme. Recibí tu mensaje correctamente.',
+      errorTitle: 'No se pudo enviar',
+      errorMessage: 'No pudimos enviar tu mensaje. Inténtalo nuevamente.',
+      alertConfirm: 'Entendido',
       note: 'Usaré tu correo únicamente para responderte.',
     },
     footer: 'Diseñado y construido con intención.',
@@ -226,15 +239,16 @@ const translations = {
       messagePlaceholder: 'Write your message or suggestion here...',
       subject: 'New message from the portfolio website',
       submit: 'Send message',
+      sending: 'Sending...',
+      successTitle: 'Message sent!',
+      successMessage: 'Thanks for reaching out. Your message was received.',
+      errorTitle: 'Message not sent',
+      errorMessage: 'We could not send your message. Please try again.',
+      alertConfirm: 'Got it',
       note: 'Your email will only be used to reply to you.',
     },
     footer: 'Designed and built with intention.',
   },
-};
-
-const nameCharacterVariants = {
-  hidden: { opacity: 0, y: 9 },
-  visible: { opacity: 1, y: 0 },
 };
 
 const professionalAreas = [
@@ -534,9 +548,119 @@ function SocialLink({ href, label, icon: Icon }) {
   );
 }
 
-function Brand({ label, onClick }) {
+function withBrandAudioContext(scheduleSound, soundDescription) {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) return;
+
+  const context = brandAudioContext || (brandAudioContext = new AudioContextConstructor());
+
+  if (context.state === 'running') {
+    scheduleSound(context);
+    return;
+  }
+
+  context.resume().then(() => scheduleSound(context)).catch((error) => {
+    console.error(`Unable to play the ${soundDescription}.`, error);
+  });
+}
+
+function playBrandChime() {
+  withBrandAudioContext((context) => {
+    const notes = [783.99, 987.77, 1174.66, 1567.98];
+    const startTime = context.currentTime + 0.015;
+
+    notes.forEach((frequency, index) => {
+      const start = startTime + index * 0.085;
+      const end = start + 0.72;
+      const tone = context.createOscillator();
+      const overtone = context.createOscillator();
+      const overtoneGain = context.createGain();
+      const envelope = context.createGain();
+
+      tone.type = 'sine';
+      tone.frequency.setValueAtTime(frequency, start);
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(frequency * 2.01, start);
+      overtoneGain.gain.setValueAtTime(0.16, start);
+      tone.connect(envelope);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(envelope);
+      envelope.connect(context.destination);
+      envelope.gain.setValueAtTime(0.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(0.055, start + 0.02);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, end);
+
+      tone.start(start);
+      overtone.start(start);
+      tone.stop(end);
+      overtone.stop(end);
+    });
+  }, 'JG brand chime');
+}
+
+function playButtonClick() {
+  withBrandAudioContext((context) => {
+    const start = context.currentTime + 0.005;
+    const end = start + 0.075;
+    const tone = context.createOscillator();
+    const envelope = context.createGain();
+
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(740, start);
+    tone.frequency.exponentialRampToValueAtTime(480, end);
+    tone.connect(envelope);
+    envelope.connect(context.destination);
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(0.018, start + 0.008);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, end);
+    tone.start(start);
+    tone.stop(end);
+  }, 'button click');
+}
+
+function Brand({ label, onClick, shouldReduceMotion }) {
+  function handleClick(event) {
+    playBrandChime();
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const origin = {
+      x: (bounds.left + bounds.width / 2) / window.innerWidth,
+      y: (bounds.top + bounds.height / 2) / window.innerHeight,
+    };
+    const colors = ['#ffffff', '#ed9699', '#8ed8cc', '#172033'];
+
+    if (!shouldReduceMotion) {
+      confetti({
+        particleCount: 58,
+        spread: 76,
+        startVelocity: 32,
+        gravity: 0.9,
+        scalar: 0.82,
+        ticks: 190,
+        origin,
+        colors,
+        disableForReducedMotion: true,
+      });
+      window.setTimeout(() => {
+        confetti({
+          particleCount: 30,
+          spread: 106,
+          startVelocity: 23,
+          gravity: 1,
+          scalar: 0.62,
+          ticks: 150,
+          origin,
+          colors,
+          disableForReducedMotion: true,
+        });
+      }, 100);
+    }
+
+    onClick?.(event);
+  }
+
   return (
-    <a className="brand" href="#inicio" onClick={onClick} aria-label={label}>
+    <a className="brand" href="#inicio" onClick={handleClick} aria-label={label}>
       <span className="brand__mark" aria-hidden="true">
         <span>J</span>
         <span>G</span>
@@ -545,12 +669,117 @@ function Brand({ label, onClick }) {
   );
 }
 
+function TypewriterName({ shouldReduceMotion }) {
+  const [visibleCharacterCount, setVisibleCharacterCount] = useState(
+    shouldReduceMotion ? nameCharacterCount : 0,
+  );
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setVisibleCharacterCount(nameCharacterCount);
+      return undefined;
+    }
+
+    let currentCharacterCount = 0;
+    let isDeleting = false;
+    let timeoutId;
+    setVisibleCharacterCount(0);
+
+    function advance() {
+      if (!isDeleting && currentCharacterCount < nameCharacterCount) {
+        currentCharacterCount += 1;
+        setVisibleCharacterCount(currentCharacterCount);
+        timeoutId = window.setTimeout(advance, 105);
+        return;
+      }
+
+      if (!isDeleting) {
+        isDeleting = true;
+        timeoutId = window.setTimeout(advance, 1600);
+        return;
+      }
+
+      if (currentCharacterCount > 0) {
+        currentCharacterCount -= 1;
+        setVisibleCharacterCount(currentCharacterCount);
+        timeoutId = window.setTimeout(advance, 85);
+        return;
+      }
+
+      isDeleting = false;
+      timeoutId = window.setTimeout(advance, 520);
+    }
+
+    timeoutId = window.setTimeout(advance, 450);
+    return () => window.clearTimeout(timeoutId);
+  }, [shouldReduceMotion]);
+
+  let characterIndex = 0;
+
+  return (
+    <span className="hero__name" aria-hidden="true">
+      {nameLines.map((line, lineIndex) => (
+        <span className="hero__name-line" key={line}>
+          {lineIndex === 0 && visibleCharacterCount === 0 && (
+            <span className="hero__name-caret" />
+          )}
+          {Array.from(line).map((character, index) => {
+            const position = characterIndex;
+            characterIndex += 1;
+            const isVisible = position < visibleCharacterCount;
+
+            return (
+              <React.Fragment key={`${lineIndex}-${index}`}>
+                <motion.span
+                  className={character === ' ' ? 'hero__name-space' : 'hero__name-character'}
+                  animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 5 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {character}
+                </motion.span>
+                {position + 1 === visibleCharacterCount && (
+                  <span className="hero__name-caret" />
+                )}
+              </React.Fragment>
+            );
+          })}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
   const [language, setLanguage] = useState('es');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
   const t = translations[language];
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    function handleControlClick(event) {
+      if (!(event.target instanceof Element)) return;
+
+      const control = event.target.closest('button, a.button, .site-nav__contact');
+      if (
+        !control
+        || control.matches(':disabled')
+        || control.getAttribute('aria-disabled') === 'true'
+      ) {
+        return;
+      }
+
+      playButtonClick();
+    }
+
+    document.addEventListener('click', handleControlClick, true);
+    return () => document.removeEventListener('click', handleControlClick, true);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -564,12 +793,76 @@ function App() {
     setMenuOpen(false);
   }
 
+  async function handleContactSubmit(event) {
+    event.preventDefault();
+    if (isSubmittingRef.current) return;
+
+    const form = event.currentTarget;
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
+
+    try {
+      let sweetAlert;
+      try {
+        const { default: SweetAlert } = await import('sweetalert2');
+        sweetAlert = SweetAlert;
+      } catch (error) {
+        console.error('Unable to load the contact form alert.', error);
+        window.alert(t.contact.errorMessage);
+        return;
+      }
+
+      let sent = false;
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/jheison.gomez@correounivalle.edu.co', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const result = await response.json();
+
+        if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+          throw new Error(result.message || `FormSubmit returned ${response.status}.`);
+        }
+
+        sent = true;
+        form.reset();
+      } catch (error) {
+        console.error('Contact form submission failed.', error);
+      }
+
+      try {
+        await sweetAlert.fire({
+          icon: sent ? 'success' : 'error',
+          iconColor: sent ? '#8ed8cc' : undefined,
+          title: sent ? t.contact.successTitle : t.contact.errorTitle,
+          text: sent ? t.contact.successMessage : t.contact.errorMessage,
+          confirmButtonText: t.contact.alertConfirm,
+          confirmButtonColor: '#ed9699',
+        });
+      } catch (error) {
+        console.error('Unable to display the contact form result.', error);
+        window.alert(sent ? t.contact.successMessage : t.contact.errorMessage);
+      }
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <>
       <a className="skip-link" href="#contenido">{t.skipLink}</a>
       <header className="site-header">
         <div className="site-header__inner">
-          <Brand label={t.brandLabel} onClick={closeMenu} />
+          <Brand
+            label={t.brandLabel}
+            onClick={closeMenu}
+            shouldReduceMotion={shouldReduceMotion}
+          />
           <nav
             className={`site-nav${menuOpen ? ' is-open' : ''}`}
             id="site-navigation"
@@ -635,49 +928,7 @@ function App() {
               </p>
               <h1 id="hero-title" aria-label={`${t.hero.greeting} ${fullName}`}>
                 {t.hero.greeting}
-                <motion.span
-                  className="hero__name"
-                  aria-hidden="true"
-                  initial={shouldReduceMotion ? false : 'hidden'}
-                  animate="visible"
-                  variants={{
-                    hidden: {},
-                    visible: {
-                      transition: {
-                        delayChildren: shouldReduceMotion ? 0 : 0.38,
-                        staggerChildren: shouldReduceMotion ? 0 : 0.5,
-                      },
-                    },
-                  }}
-                >
-                  {['Jheison Estiben', 'Gómez Muñoz.'].map((line) => (
-                    <motion.span
-                      className="hero__name-line"
-                      key={line}
-                      variants={{
-                        hidden: {},
-                        visible: {
-                          transition: { staggerChildren: shouldReduceMotion ? 0 : 0.035 },
-                        },
-                      }}
-                    >
-                      {Array.from(line).map((character, index) => (
-                        character === ' '
-                          ? <span className="hero__name-space" key={`space-${index}`}> </span>
-                          : (
-                            <motion.span
-                              className="hero__name-character"
-                              key={`${character}-${index}`}
-                              variants={nameCharacterVariants}
-                              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeOut' }}
-                            >
-                              {character}
-                            </motion.span>
-                          )
-                      ))}
-                    </motion.span>
-                  ))}
-                </motion.span>
+                <TypewriterName shouldReduceMotion={shouldReduceMotion} />
               </h1>
               <p className="hero__role">{t.hero.role}</p>
               <p className="hero__description">{t.hero.description}</p>
@@ -918,6 +1169,7 @@ function App() {
                 className="contact-form"
                 action="https://formsubmit.co/jheison.gomez@correounivalle.edu.co"
                 method="POST"
+                onSubmit={handleContactSubmit}
               >
                 <div className="contact-form__fields">
                   <label className="contact-form__field">
@@ -951,8 +1203,13 @@ function App() {
                   </label>
                 </div>
                 <input type="hidden" name="_subject" value={t.contact.subject} />
-                <button className="button button--accent contact-form__submit" type="submit">
-                  {t.contact.submit} <Send aria-hidden="true" size={16} />
+                <button
+                  className="button button--accent contact-form__submit"
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? t.contact.sending : t.contact.submit}
+                  <Send aria-hidden="true" size={16} />
                 </button>
                 <p className="contact-form__note">{t.contact.note}</p>
               </form>
@@ -963,7 +1220,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <Brand label={t.brandLabel} />
+        <Brand label={t.brandLabel} shouldReduceMotion={shouldReduceMotion} />
         <p>{t.footer}</p>
         <span>© {new Date().getFullYear()} Jheison Gómez</span>
       </footer>
